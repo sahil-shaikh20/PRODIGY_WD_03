@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task-03 — Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-stage">
+    <!-- Mode & Status Bar -->
+    <div class="top-bar">
+      <div class="mode-switch" role="group" aria-label="Game mode">
+        <button class="mode-btn active" id="pvpBtn" type="button">2 Players</button>
+        <button class="mode-btn" id="aiBtn" type="button">vs AI</button>
+      </div>
+      <div class="status-pill" id="statusText" role="status" aria-live="polite">
+        Player X's Turn
+      </div>
+    </div>
+
+    <!-- 3D Tactile Tic-Tac-Toe Board -->
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+        <!-- 3D Matte-Black Grid Bars -->
+        <span class="grid-bar bar-v1" aria-hidden="true"></span>
+        <span class="grid-bar bar-v2" aria-hidden="true"></span>
+        <span class="grid-bar bar-h1" aria-hidden="true"></span>
+        <span class="grid-bar bar-h2" aria-hidden="true"></span>
+
+        <!-- Winning Strike-Through Line -->
+        <svg class="win-line-svg" id="winLineSvg" viewBox="0 0 300 300" aria-hidden="true">
+          <line id="winLine" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+
+        <!-- 9 Interactive Cells -->
+        <button class="cell" data-index="0" aria-label="Row 1, Column 1"></button>
+        <button class="cell" data-index="1" aria-label="Row 1, Column 2"></button>
+        <button class="cell" data-index="2" aria-label="Row 1, Column 3"></button>
+        <button class="cell" data-index="3" aria-label="Row 2, Column 1"></button>
+        <button class="cell" data-index="4" aria-label="Row 2, Column 2"></button>
+        <button class="cell" data-index="5" aria-label="Row 2, Column 3"></button>
+        <button class="cell" data-index="6" aria-label="Row 3, Column 1"></button>
+        <button class="cell" data-index="7" aria-label="Row 3, Column 2"></button>
+        <button class="cell" data-index="8" aria-label="Row 3, Column 3"></button>
+      </div>
+    </div>
+
+    <!-- Bold 3D Title -->
+    <h1 class="game-title">TIC-TAC-TOE</h1>
+
+    <!-- Reset Control -->
+    <button class="reset-btn" id="resetBtn" type="button">New Game</button>
+  </main>
+
+  <!-- Big Win / Draw Pop-up Modal -->
+  <div class="result-modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <span class="modal-badge" id="modalBadge">Game Over</span>
+      <h2 class="modal-title" id="modalTitle">Player X Wins!</h2>
+      <button class="modal-btn" id="modalPlayAgain" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
